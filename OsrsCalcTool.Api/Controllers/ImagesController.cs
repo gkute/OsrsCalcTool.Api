@@ -5,7 +5,7 @@ namespace OsrsCalcTool.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ImagesController(ItemImageService itemImageService, SkillIconService skillIconService) : ControllerBase
+public class ImagesController(IItemImageService itemImageService, ISkillIconService skillIconService) : ControllerBase
 {
     [HttpGet("item/{itemId:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace OsrsCalcTool.Api.Services;
 
-public class ItemImageService
+public class ItemImageService : IItemImageService
 {
     private readonly HttpClient _httpClient;
     private readonly string _cacheDir;

@@ -15,6 +15,7 @@ public class ImagesController(ItemImageService itemImageService, SkillIconServic
         var uri = await itemImageService.GetOrFetchImageUriAsync(itemId, cancellationToken);
         if (uri is null)
             return NotFound($"Image not found for item {itemId}.");
+        Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         return Ok(new { dataUri = uri });
     }
 
@@ -26,6 +27,7 @@ public class ImagesController(ItemImageService itemImageService, SkillIconServic
         var uri = await skillIconService.GetOrFetchIconUriAsync(skillName, cancellationToken);
         if (uri is null)
             return NotFound($"Icon not found for skill '{skillName}'.");
+        Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         return Ok(new { dataUri = uri });
     }
 }

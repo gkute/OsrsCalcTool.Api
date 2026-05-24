@@ -23,8 +23,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddSingleton<OsrsGrandExchangeService>();
 builder.Services.AddHttpClient<OsrsGrandExchangeService>();
 builder.Services.AddHttpClient<OsrsHiscoreService>();
-builder.Services.AddHttpClient<ItemImageService>();
-builder.Services.AddHttpClient<SkillIconService>();
+builder.Services.AddHttpClient<IItemImageService, ItemImageService>();
+builder.Services.AddHttpClient<ISkillIconService, SkillIconService>();
 
 var app = builder.Build();
 

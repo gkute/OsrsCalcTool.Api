@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="OsrsCalcTool.Api/OsrsCalcTool.Api.csproj" />
+  <Project Path="OsrsCalcTool.Api.Tests/OsrsCalcTool.Api.Tests.csproj" />
 </Solution>

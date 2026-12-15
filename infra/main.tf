@@ -1,7 +1,7 @@
 locals {
-  registry_region  = var.registry_region != "" ? var.registry_region : var.region
-  repository_id    = "osrs-api"
-  image            = "${local.registry_region}-docker.pkg.dev/${var.project_id}/${local.repository_id}/osrs-api:${var.image_tag}"
+  registry_region = var.registry_region != "" ? var.registry_region : var.region
+  repository_id   = "osrs-api"
+  image           = "${local.registry_region}-docker.pkg.dev/${var.project_id}/${local.repository_id}/osrs-api:${var.image_tag}"
 
   required_apis = toset([
     "artifactregistry.googleapis.com",

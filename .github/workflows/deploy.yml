@@ -16,6 +16,7 @@ on:
 
 env:
   GCP_PROJECT: oldschoolrunescapetool
+  GCP_PROJECT_NUMBER: "1054408748631"  # Not a secret; names the Monitoring notification service agent
   REGION: us-central1
   REGISTRY_REGION: us-central1  # Set independently if the Artifact Registry repo is in a different region
   # Set to true in repo/environment variables when deploying to a brand-new project
@@ -62,9 +63,13 @@ jobs:
         # Adopts a pre-existing repository into Tofu state so apply doesn't
         # attempt to recreate it and get a 409. Safe to re-run — import is a
         # no-op (exit 0) if the resource is already tracked in state.
+        env:
+          TF_VAR_alert_discord_webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TF_VAR_alert_sms_channel_name: ${{ vars.ALERT_SMS_CHANNEL_NAME }}
         run: |
           tofu import \
             -var="project_id=${{ env.GCP_PROJECT }}" \
+            -var="project_number=${{ env.GCP_PROJECT_NUMBER }}" \
             -var="region=${{ env.REGION }}" \
             -var="registry_region=${{ env.REGISTRY_REGION }}" \
             -var="manage_apis=${{ env.MANAGE_APIS }}" \
@@ -74,7 +79,10 @@ jobs:
           || true
 
       - name: OpenTofu Plan
-        run: tofu plan -var="project_id=${{ env.GCP_PROJECT }}" -var="region=${{ env.REGION }}" -var="registry_region=${{ env.REGISTRY_REGION }}" -var="manage_apis=${{ env.MANAGE_APIS }}" -var="image_tag=${{ github.event.workflow_run.head_sha || inputs.image_tag || 'latest' }}" -out=tfplan
+        env:
+          TF_VAR_alert_discord_webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TF_VAR_alert_sms_channel_name: ${{ vars.ALERT_SMS_CHANNEL_NAME }}
+        run: tofu plan -var="project_id=${{ env.GCP_PROJECT }}" -var="project_number=${{ env.GCP_PROJECT_NUMBER }}" -var="region=${{ env.REGION }}" -var="registry_region=${{ env.REGISTRY_REGION }}" -var="manage_apis=${{ env.MANAGE_APIS }}" -var="image_tag=${{ github.event.workflow_run.head_sha || inputs.image_tag || 'latest' }}" -out=tfplan
 
       - name: OpenTofu Apply
         run: tofu apply -auto-approve tfplan

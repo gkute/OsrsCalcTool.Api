@@ -1,6 +1,6 @@
 # OsrsCalcTool.Api
 
-A .NET 10 Web API providing OSRS Grand Exchange pricing, hiscores, and item data.
+A .NET 11 Web API providing OSRS Grand Exchange pricing, hiscores, and item data.
 
 ## Development
 

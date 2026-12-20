@@ -12,8 +12,30 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       - name: Run tests
         run: dotnet test
         working-directory: OsrsCalcTool.Api
+
+  docker-build:
+    name: Build and smoke-test the image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image (not pushed)
+        run: docker build -t osrs-api:pr -f Dockerfile .
+
+      - name: Start the container and call a static endpoint
+        run: |
+          docker run -d --name osrs-api -p 8080:8080 osrs-api:pr
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/api/skills > /dev/null; then
+              echo "API answered after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs osrs-api
+          exit 1

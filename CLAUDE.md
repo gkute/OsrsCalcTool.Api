@@ -14,7 +14,7 @@ No test projects exist in this repository.
 
 ## Architecture
 
-Single ASP.NET Core 10 Web API (no test project, no database). All skill data is hardcoded as static C# classes.
+Single ASP.NET Core 11 Web API (no test project, no database). All skill data is hardcoded as static C# classes.
 
 **Request flow:** Controller → Service → External HTTP upstream
 
